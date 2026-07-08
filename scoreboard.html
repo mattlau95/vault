@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Scoreboard — Operation: The Vault</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>" />
   <style>
@@ -30,6 +30,27 @@
     }
 
     .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+    .col-left, .col-right { min-width: 0; }
+
+    @media (orientation: landscape) and (min-width: 820px) {
+      html, body { height: 100%; }
+      body { overflow: hidden; }
+      .wrap {
+        max-width: 1100px;
+        height: 100vh;
+        padding: 20px 28px;
+        display: grid;
+        grid-template-columns: minmax(300px, 360px) 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+      .col-right { height: 100%; overflow-y: auto; padding-right: 4px; }
+      .col-right .card:first-child { margin-top: 0; }
+      .title { font-size: 32px; letter-spacing: 2px; }
+      .title span { display: block; }
+      .card { margin-top: 16px; padding: 16px 18px; }
+      .footnote { margin-top: 16px; }
+    }
 
     .title {
       font-family: 'Staatliches', 'Arial Narrow', sans-serif;
@@ -159,35 +180,39 @@
 </head>
 <body>
   <div class="wrap">
-    <a class="back-link" href="./index.html">&larr; Back to game</a>
+    <div class="col-left">
+      <a class="back-link" href="./index.html">&larr; Back to game</a>
 
-    <div style="margin-top: 18px;">
-      <div class="title">OPERATION: <span>THE VAULT</span></div>
-      <div class="subtitle">Live scoreboard</div>
+      <div style="margin-top: 18px;">
+        <div class="title">OPERATION: <span>THE VAULT</span></div>
+        <div class="subtitle">Live scoreboard</div>
+      </div>
+
+      <div class="card desc">
+        <h2>THE GAME</h2>
+        <p>Six teams are locked out of the same vault, racing to crack <strong>one shared code</strong>. There's no telling anyone else what you know — every team is on the clock at once.</p>
+        <ol class="rules" style="list-style:none;padding:0;margin:14px 0 0;">
+          <li><span class="n">1</span><span>Each team gets <strong>one shot</strong> at the code per attempt.</span></li>
+          <li><span class="n">2</span><span>Guess wrong, and that team is <strong>locked out for two minutes</strong> before trying again.</span></li>
+          <li><span class="n">3</span><span>Guess right, and the vault opens — your finish time goes straight on the board below.</span></li>
+          <li><span class="n">4</span><span>Standings are ranked by <strong>who unlocks it first</strong>, then by finish order after that.</span></li>
+        </ol>
+      </div>
     </div>
 
-    <div class="card desc">
-      <h2>THE GAME</h2>
-      <p>Six teams are locked out of the same vault, racing to crack <strong>one shared code</strong>. There's no telling anyone else what you know — every team is on the clock at once.</p>
-      <ol class="rules" style="list-style:none;padding:0;margin:14px 0 0;">
-        <li><span class="n">1</span><span>Each team gets <strong>one shot</strong> at the code per attempt.</span></li>
-        <li><span class="n">2</span><span>Guess wrong, and that team is <strong>locked out for two minutes</strong> before trying again.</span></li>
-        <li><span class="n">3</span><span>Guess right, and the vault opens — your finish time goes straight on the board below.</span></li>
-        <li><span class="n">4</span><span>Standings are ranked by <strong>who unlocks it first</strong>, then by finish order after that.</span></li>
-      </ol>
-    </div>
+    <div class="col-right">
+      <div class="card">
+        <h2>FINISH ORDER</h2>
+        <div id="board" class="board"></div>
+      </div>
 
-    <div class="card">
-      <h2>FINISH ORDER</h2>
-      <div id="board" class="board"></div>
-    </div>
+      <div class="card">
+        <h2>STILL IN THE VAULT</h2>
+        <div id="pending"></div>
+      </div>
 
-    <div class="card">
-      <h2>STILL IN THE VAULT</h2>
-      <div id="pending"></div>
+      <div class="footnote">Updates automatically — leave this open on a shared screen.</div>
     </div>
-
-    <div class="footnote">Updates automatically — leave this open on a shared screen.</div>
   </div>
 
   <script>
